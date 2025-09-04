@@ -1,0 +1,1282 @@
+{
+  "environment": "greenhouse",
+  "resolution": 1.0,
+  "regions": [
+    {
+      "name": "greenhouse_area",
+      "type": "polygon",
+      "geometry": {
+        "surface_patch": [
+          [
+            0,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            15
+          ],
+          [
+            0,
+            15
+          ]
+        ]
+      }
+    },
+    {
+      "name": "tomato_field",
+      "type": "crop_area",
+      "is_traversable": false,
+      "geometry": {
+        "surface_patch": [
+          [
+            1,
+            1
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            1,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "name": "cucumber_field",
+      "type": "crop_area",
+      "is_traversable": false,
+      "geometry": {
+        "surface_patch": [
+          [
+            12,
+            8
+          ],
+          [
+            19,
+            8
+          ],
+          [
+            19,
+            14
+          ],
+          [
+            12,
+            14
+          ]
+        ]
+      }
+    },
+    {
+      "name": "lettuce_field",
+      "type": "crop_area",
+      "is_traversable": false,
+      "geometry": {
+        "surface_patch": [
+          [
+            12,
+            1
+          ],
+          [
+            19,
+            1
+          ],
+          [
+            19,
+            7
+          ],
+          [
+            12,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "name": "ridge_path",
+      "type": "ridge",
+      "is_traversable": true,
+      "geometry": {
+        "surface_patch": [
+          [
+            0,
+            7
+          ],
+          [
+            20,
+            7
+          ],
+          [
+            20,
+            8
+          ],
+          [
+            0,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "name": "walkable_space_1",
+      "type": "ground",
+      "is_traversable": true,
+      "geometry": {
+        "surface_patch": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            7.0
+          ],
+          [
+            1.0,
+            7.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            8.0,
+            1.0
+          ],
+          [
+            8.0,
+            7.0
+          ],
+          [
+            12.0,
+            7.0
+          ],
+          [
+            12.0,
+            1.0
+          ],
+          [
+            19.0,
+            1.0
+          ],
+          [
+            19.0,
+            7.0
+          ],
+          [
+            20.0,
+            7.0
+          ],
+          [
+            20.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "walkable_space_2",
+      "type": "ground",
+      "is_traversable": true,
+      "geometry": {
+        "surface_patch": [
+          [
+            0.0,
+            15.0
+          ],
+          [
+            20.0,
+            15.0
+          ],
+          [
+            20.0,
+            8.0
+          ],
+          [
+            19.0,
+            8.0
+          ],
+          [
+            19.0,
+            14.0
+          ],
+          [
+            12.0,
+            14.0
+          ],
+          [
+            12.0,
+            8.0
+          ],
+          [
+            0.0,
+            8.0
+          ],
+          [
+            0.0,
+            15.0
+          ]
+        ]
+      }
+    }
+  ],
+  "objects": [
+    {
+      "name": "pump_1",
+      "type": "water_pump",
+      "is_obstacle": true,
+      "geometry": {
+        "position": [
+          7.5,
+          3,
+          0
+        ],
+        "bounding_box": {
+          "size": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "name": "pump_2",
+      "type": "water_pump",
+      "is_obstacle": true,
+      "geometry": {
+        "position": [
+          15.5,
+          10,
+          0
+        ],
+        "bounding_box": {
+          "size": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "name": "valve_1",
+      "type": "water_valve",
+      "is_obstacle": false,
+      "geometry": {
+        "position": [
+          6,
+          2.8,
+          0.5
+        ],
+        "bounding_box": {
+          "size": [
+            0.2,
+            0.2,
+            0.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "valve_2",
+      "type": "water_valve",
+      "is_obstacle": false,
+      "geometry": {
+        "position": [
+          14.5,
+          10.2,
+          0.5
+        ],
+        "bounding_box": {
+          "size": [
+            0.2,
+            0.2,
+            0.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "valve_3",
+      "type": "water_valve",
+      "is_obstacle": false,
+      "geometry": {
+        "position": [
+          17,
+          9.8,
+          0.5
+        ],
+        "bounding_box": {
+          "size": [
+            0.2,
+            0.2,
+            0.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "light_1",
+      "type": "lamp",
+      "is_obstacle": false,
+      "geometry": {
+        "position": [
+          5,
+          12,
+          3
+        ],
+        "bounding_box": {
+          "size": [
+            0.2,
+            0.2,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "light_2",
+      "type": "lamp",
+      "is_obstacle": false,
+      "geometry": {
+        "position": [
+          10,
+          12,
+          3
+        ],
+        "bounding_box": {
+          "size": [
+            0.2,
+            0.2,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "light_3",
+      "type": "lamp",
+      "is_obstacle": false,
+      "geometry": {
+        "position": [
+          15,
+          12,
+          3
+        ],
+        "bounding_box": {
+          "size": [
+            0.2,
+            0.2,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "light_4",
+      "type": "lamp",
+      "is_obstacle": false,
+      "geometry": {
+        "position": [
+          10,
+          5,
+          3
+        ],
+        "bounding_box": {
+          "size": [
+            0.2,
+            0.2,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "sensor_humidity_1",
+      "type": "humidity_sensor",
+      "is_obstacle": false,
+      "geometry": {
+        "position": [
+          4,
+          4,
+          1.5
+        ],
+        "bounding_box": {
+          "size": [
+            0.1,
+            0.1,
+            0.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "sensor_humidity_2",
+      "type": "humidity_sensor",
+      "is_obstacle": false,
+      "geometry": {
+        "position": [
+          14,
+          12,
+          1.5
+        ],
+        "bounding_box": {
+          "size": [
+            0.1,
+            0.1,
+            0.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "sensor_humidity_3",
+      "type": "humidity_sensor",
+      "is_obstacle": false,
+      "geometry": {
+        "position": [
+          14,
+          4,
+          1.5
+        ],
+        "bounding_box": {
+          "size": [
+            0.1,
+            0.1,
+            0.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "sensor_temperature_1",
+      "type": "temperature_sensor",
+      "is_obstacle": false,
+      "geometry": {
+        "position": [
+          10,
+          7.5,
+          1.5
+        ],
+        "bounding_box": {
+          "size": [
+            0.1,
+            0.1,
+            0.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "sensor_co2_1",
+      "type": "co2_sensor",
+      "is_obstacle": false,
+      "geometry": {
+        "position": [
+          18,
+          2,
+          1.5
+        ],
+        "bounding_box": {
+          "size": [
+            0.1,
+            0.1,
+            0.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "monitor_panel_1",
+      "type": "panel",
+      "is_obstacle": false,
+      "geometry": {
+        "position": [
+          11,
+          7.5,
+          1
+        ],
+        "bounding_box": {
+          "size": [
+            0.3,
+            0.3,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "fan_1",
+      "type": "fan",
+      "is_obstacle": false,
+      "geometry": {
+        "position": [
+          0.5,
+          7.5,
+          2
+        ],
+        "bounding_box": {
+          "size": [
+            0.5,
+            0.5,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "name": "fan_2",
+      "type": "fan",
+      "is_obstacle": false,
+      "geometry": {
+        "position": [
+          19.5,
+          7.5,
+          2
+        ],
+        "bounding_box": {
+          "size": [
+            0.5,
+            0.5,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "name": "vent_switch_1",
+      "type": "switch",
+      "is_obstacle": false,
+      "geometry": {
+        "position": [
+          11,
+          6.5,
+          1
+        ],
+        "bounding_box": {
+          "size": [
+            0.1,
+            0.1,
+            0.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "sprinkler_1",
+      "type": "sprinkler",
+      "is_obstacle": false,
+      "geometry": {
+        "position": [
+          17.36,
+          3.34,
+          1
+        ],
+        "bounding_box": {
+          "size": [
+            0.3,
+            0.3,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "sprinkler_2",
+      "type": "sprinkler",
+      "is_obstacle": false,
+      "geometry": {
+        "position": [
+          14.09,
+          12.02,
+          1
+        ],
+        "bounding_box": {
+          "size": [
+            0.3,
+            0.3,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "sprinkler_3",
+      "type": "sprinkler",
+      "is_obstacle": false,
+      "geometry": {
+        "position": [
+          1.88,
+          2.99,
+          1
+        ],
+        "bounding_box": {
+          "size": [
+            0.3,
+            0.3,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "sprinkler_4",
+      "type": "sprinkler",
+      "is_obstacle": false,
+      "geometry": {
+        "position": [
+          17.36,
+          5.19,
+          1
+        ],
+        "bounding_box": {
+          "size": [
+            0.3,
+            0.3,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "sprinkler_5",
+      "type": "sprinkler",
+      "is_obstacle": false,
+      "geometry": {
+        "position": [
+          14.55,
+          10.73,
+          1
+        ],
+        "bounding_box": {
+          "size": [
+            0.3,
+            0.3,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "sprinkler_6",
+      "type": "sprinkler",
+      "is_obstacle": false,
+      "geometry": {
+        "position": [
+          1.53,
+          5.15,
+          1
+        ],
+        "bounding_box": {
+          "size": [
+            0.3,
+            0.3,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "sensor_light_1",
+      "type": "light_sensor",
+      "is_obstacle": false,
+      "geometry": {
+        "position": [
+          2.81,
+          2.88,
+          2.5
+        ],
+        "bounding_box": {
+          "size": [
+            0.1,
+            0.1,
+            0.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "sensor_light_2",
+      "type": "light_sensor",
+      "is_obstacle": false,
+      "geometry": {
+        "position": [
+          12.82,
+          5.61,
+          2.5
+        ],
+        "bounding_box": {
+          "size": [
+            0.1,
+            0.1,
+            0.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "sensor_light_3",
+      "type": "light_sensor",
+      "is_obstacle": false,
+      "geometry": {
+        "position": [
+          14.86,
+          12.3,
+          2.5
+        ],
+        "bounding_box": {
+          "size": [
+            0.1,
+            0.1,
+            0.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "emergency_button_1",
+      "type": "emergency_button",
+      "is_obstacle": false,
+      "geometry": {
+        "position": [
+          1,
+          7.5,
+          1
+        ],
+        "bounding_box": {
+          "size": [
+            0.2,
+            0.2,
+            0.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "camera_1",
+      "type": "camera",
+      "is_obstacle": false,
+      "geometry": {
+        "position": [
+          5.34,
+          11.13,
+          3
+        ],
+        "bounding_box": {
+          "size": [
+            0.2,
+            0.2,
+            0.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "camera_2",
+      "type": "camera",
+      "is_obstacle": false,
+      "geometry": {
+        "position": [
+          6.17,
+          4.91,
+          3
+        ],
+        "bounding_box": {
+          "size": [
+            0.2,
+            0.2,
+            0.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "camera_3",
+      "type": "camera",
+      "is_obstacle": false,
+      "geometry": {
+        "position": [
+          15.1,
+          11.41,
+          3
+        ],
+        "bounding_box": {
+          "size": [
+            0.2,
+            0.2,
+            0.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "camera_4",
+      "type": "camera",
+      "is_obstacle": false,
+      "geometry": {
+        "position": [
+          17.54,
+          3.73,
+          3
+        ],
+        "bounding_box": {
+          "size": [
+            0.2,
+            0.2,
+            0.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "camera_5",
+      "type": "camera",
+      "is_obstacle": false,
+      "geometry": {
+        "position": [
+          10.55,
+          6.08,
+          3
+        ],
+        "bounding_box": {
+          "size": [
+            0.2,
+            0.2,
+            0.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "sensor_ph_1",
+      "type": "ph_sensor",
+      "is_obstacle": false,
+      "geometry": {
+        "position": [
+          17.81,
+          9.05,
+          0.5
+        ],
+        "bounding_box": {
+          "size": [
+            0.1,
+            0.1,
+            0.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "sensor_ph_2",
+      "type": "ph_sensor",
+      "is_obstacle": false,
+      "geometry": {
+        "position": [
+          13.41,
+          6.25,
+          0.5
+        ],
+        "bounding_box": {
+          "size": [
+            0.1,
+            0.1,
+            0.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "sensor_ph_3",
+      "type": "ph_sensor",
+      "is_obstacle": false,
+      "geometry": {
+        "position": [
+          1.77,
+          6.69,
+          0.5
+        ],
+        "bounding_box": {
+          "size": [
+            0.1,
+            0.1,
+            0.2
+          ]
+        }
+      }
+    }
+  ],
+  "initial_state": {
+    "position": [
+      0.5,
+      7.5,
+      0
+    ],
+    "orientation": "facing_east"
+  },
+  "actions": [
+    {
+      "name": "move_forward",
+      "precondition": "ground_flat(x,y) & !obstacle_ahead",
+      "effect": "position_changed"
+    },
+    {
+      "name": "turn_left",
+      "precondition": "true",
+      "effect": "orientation_changed"
+    },
+    {
+      "name": "turn_right",
+      "precondition": "true",
+      "effect": "orientation_changed"
+    }
+  ],
+  "navigation_grid": {
+    "type": "accessibility",
+    "data": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  }
+}

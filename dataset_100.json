@@ -1,0 +1,502 @@
+[
+  {
+    "instruction": "去湿度传感器1那里查看数值，然后回到控制面板1。",
+    "source":"greenhouse_map_extended.json: {'name': 'sensor_humidity_1', 'type': 'humidity_sensor', ...'name': 'monitor_panel_1', 'type': 'panel', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sensor_humidity_1 & X F(sensor_read) & X at_monitor_panel_1"
+  },
+  {
+    "instruction": "请先检查水泵1，再去打开阀门1并保持水流畅通。",
+    "source":"greenhouse_map_extended.json: { 'name': 'pump_1', 'type': 'water_pump', 'is_obstacle': true, ... 'name': 'valve_1', 'type': 'water_valve',  ...}, LTL_syntax_guide.md: {'F p' — Finally / Eventually（最终发生）, 'X p' — Next（下一步）, 'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。}",
+    "output": "at_pump_1 & X F(pump_checked) & X at_valve_1 & X F(valve_opened) & G(water_flowing)"
+  },
+  {
+    "instruction": "先去湿度传感器2测量，再去水泵2检查供水。",
+    "source":"greenhouse_map_extended.json: {'name': 'sensor_humidity_2', 'type': 'humidity_sensor', ... 'name': 'pump_2', 'type': 'water_pump', ...}, LTL_syntax_guide.md: {'F p' — Finally / Eventually（最终发生）, 'X p' — Next（下一步）, 原子命题（Atomic Propositions）：如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sensor_humidity_2 & X F(sensor_read) & X at_pump_2 & X F(pump_checked)"
+  },
+  {
+    "instruction": "靠近灯1，检查并保持灯一直亮着。",
+    "source":"greenhouse_map_extended.json: {'name': 'light_1', 'type': 'lamp',  ...}, LTL_syntax_guide.md: {'F p' — Finally / Eventually（最终发生）, 'X p' — Next（下一步）, 'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）：如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_light_1 & X F(light_checked) & G(light_on)"
+  },
+  {
+    "instruction": "请先去检查控制面板1，然后确认灯保持开启状态。",
+    "source":"greenhouse_map_extended.json: {'name': 'monitor_panel_1', 'type': 'panel',  ...}, LTL_syntax_guide.md: {'F p' — Finally / Eventually（最终发生）, 'X p' — Next（下一步）, 'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）：如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_monitor_panel_1 & X F(panel_checked) & G(light_on)"
+  },
+  {
+    "instruction": "走到风扇1的位置，按下开关并保持风扇运行。",
+    "source":"greenhouse_map_extended.json: {'name': 'fan_1', 'type': 'fan',  ...}, LTL_syntax_guide.md: {'F p' — Finally / Eventually（最终发生）, 'X p' — Next（下一步）, 'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）：如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_fan_1 & X F(button_pressed) & G(fan_on)"
+  },
+  {
+    "instruction": "靠近风扇2区域，检查状态并保持其开启。",
+    "source":"greenhouse_map_extended.json: {'name': 'fan_2', 'type': 'fan',  ...}, LTL_syntax_guide.md: {'F p' — Finally / Eventually（最终发生）, 'X p' — Next（下一步）, 'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）：如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_fan_2 & X F(fan_checked) & G(fan_on)"
+  },
+  {
+    "instruction": "请到灯2旁边，确认它已经打开。",
+    "source":"greenhouse_map_extended.json: {'name': 'light_2', 'type': 'lamp',  ...}, LTL_syntax_guide.md: {'F p' — Finally / Eventually（最终发生）, 'X p' — Next（下一步）, 'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）：如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_light_2 & X F(light_checked) & G(light_on)"
+  },
+  {
+    "instruction": "先到黄瓜区的阀门2，打开它并保持供水。",
+    "source":"greenhouse_map_extended.json: {'name': 'valve_2', 'type': 'water_valve',  ...}, LTL_syntax_guide.md: {'F p' — Finally / Eventually（最终发生）, 'X p' — Next（下一步）, 'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）：如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_valve_2 & X F(valve_opened) & G(water_flowing)"
+  },
+  {
+    "instruction": "走到生菜区的湿度传感器3，读取信息后返回控制面板1。",
+    "source":"greenhouse_map_extended.json: {'name': 'sensor_humidity_3', 'type': 'humidity_sensor',  ... 'name': 'monitor_panel_1', 'type': 'panel',  ...}, LTL_syntax_guide.md: {'F p' — Finally / Eventually（最终发生）, 'X p' — Next（下一步）, 原子命题（Atomic Propositions）：如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sensor_humidity_3 & X F(sensor_read) & X at_monitor_panel_1"
+  },
+  {
+    "instruction": "靠近温度传感器1读取棚内温度，再上传到控制面板1。",
+    "source":"greenhouse_map_extended.json: {'name': 'sensor_temperature_1', 'type': 'temperature_sensor',  ... 'name': 'monitor_panel_1', 'type': 'panel',  ...}, LTL_syntax_guide.md: {'F p' — Finally / Eventually（最终发生）, 'X p' — Next（下一步）, 原子命题（Atomic Propositions）：如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sensor_temperature_1 & X F(sensor_read) & X at_monitor_panel_1 & X F(data_uploaded)"
+  },
+  {
+    "instruction": "到CO₂传感器1那里查看数值，并记录上传。",
+    "source":"greenhouse_map_extended.json: {'name': 'sensor_co2_1', 'type': 'co2_sensor',  ...}, LTL_syntax_guide.md: {'F p' — Finally / Eventually（最终发生）, 'X p' — Next（下一步）, 原子命题（Atomic Propositions）：如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sensor_co2_1 & X F(sensor_read) & X F(data_uploaded)"
+  },
+  {
+    "instruction": "走到水泵2,检查是否开启并保持供水。",
+    "source":"greenhouse_map_extended.json: {'name': 'pump_2', 'type': 'water_pump',  ...}, LTL_syntax_guide.md: {'F p' — Finally / Eventually（最终发生）, 'X p' — Next（下一步）, 'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）：如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_pump_2 & X F(pump_checked) & G(pump_on)"
+  },
+  {
+    "instruction": "靠近灯1，按下开关按钮并保持灯亮着。",
+    "source":"greenhouse_map_extended.json: {'name': 'light_1', 'type': 'lamp',  ...}, LTL_syntax_guide.md: {'F p' — Finally / Eventually（最终发生）, 'X p' — Next（下一步）, 'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）：如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_light_1 & X F(button_pressed) & G(light_on)"
+  },
+  {
+    "instruction": "先去检查灯2在正常运行，再去确认风扇1正常运行，最后回到控制面板1",
+    "source":"greenhouse_map_extended.json: {'name': fan_2', 'type': 'fan', ... 'name': 'monitor_panel_1', 'type': 'panel',  ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_light_2 & X F(light_checked) & G(light_on) & X at_fan_1 & X F(fan_checked) & G(fan_on) & X at_monitor_panel_1"
+  },
+  {
+    "instruction": "请去阀门3，打开并保持供水稳定。",
+    "source":"greenhouse_map_extended.json: {'name': 'valve_3', 'type': 'water_valve',  ...}, LTL_syntax_guide.md: {'F p' — Finally / Eventually（最终发生）, 'X p' — Next（下一步）, 'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）：如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_valve_3 & X F(valve_opened) & G(water_flowing)"
+  },
+  {
+    "instruction": "靠近控制面板1执行一次数据上传操作。",
+    "source":"greenhouse_map_extended.json: {'name': 'monitor_panel_1', 'type': 'panel',  ...}, LTL_syntax_guide.md: {'F p' — Finally / Eventually（最终发生）, 'X p' — Next（下一步）, 原子命题（Atomic Propositions）：如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_monitor_panel_1 & X F(data_uploaded)"
+  },
+  {
+    "instruction": "先走到灯4旁边，检查状态并保持点亮。",
+    "source":"greenhouse_map_extended.json: {'name': 'light_4', 'type': 'light',  ...}, LTL_syntax_guide.md: {'F p' — Finally / Eventually（最终发生）, 'X p' — Next（下一步）, 'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）：如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_light_4 & X F(light_checked) & G(light_on)"
+  },
+  {
+    "instruction": "走到通风口开关1处，打开并保持风口开启。",
+    "source":"greenhouse_map_extended.json: {'name': 'vent_switch_1', 'type': 'switch',  ...}, LTL_syntax_guide.md: {'F p' — Finally / Eventually（最终发生）, 'X p' — Next（下一步）, 'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）：如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_vent_switch_1 & X F(switch_on) & G(vent_open)"
+  },
+  {
+    "instruction": "先检查风扇2状态，再回到控制面板。",
+    "source":"greenhouse_map_extended.json: {'name': 'fan_2', 'type': 'fan',  ... , 'name': 'monitor_panel_1', 'type': 'panel', ...}, LTL_syntax_guide.md: {'F p' — Finally / Eventually（最终发生）, 'X p' — Next（下一步）, 原子命题（Atomic Propositions）：如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_fan_2 & X F(fan_checked) & X at_monitor_panel_1"
+  },
+  {
+    "instruction": "请到阀门1所处的位置，拧开并保持水流。",
+    "source":"greenhouse_map_extended.json: {'name': 'valve_1', 'type': 'water_valve',  ...}, LTL_syntax_guide.md: {'F p' — Finally / Eventually（最终发生）, 'X p' — Next（下一步）, 'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）：如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_valve_1 & X F(valve_opened) & G(water_flowing)"
+  },
+  {
+    "instruction": "到灯3旁边，执行按键操作保持灯亮。",
+    "source":"greenhouse_map_extended.json: {'name': 'light_3', 'type': 'lamp',  ...}, LTL_syntax_guide.md: {'F p' — Finally / Eventually（最终发生）, 'X p' — Next（下一步）, 'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）：如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_light_3 & X F(button_pressed) & G(light_on)"
+  },
+  {
+    "instruction": "靠近黄瓜区的湿度传感器2，读取数值并上传数据。",
+    "source":"greenhouse_map_extended.json: {'name': 'sensor_humidity_2', 'type': 'humidity_sensor',  ...}, LTL_syntax_guide.md: {'F p' — Finally / Eventually（最终发生）, 'X p' — Next（下一步）, 原子命题（Atomic Propositions）：如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sensor_humidity_2 & X F(sensor_read) & X F(data_uploaded)"
+  },
+  {
+    "instruction": "走到西边的风扇1，检查后保持运行状态。",
+    "source":"greenhouse_map_extended.json: {'name': 'fan_1', 'type': 'fan',  ...}, LTL_syntax_guide.md: {'F p' — Finally / Eventually（最终发生）, 'X p' — Next（下一步）, 'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）：如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_fan_1 & X F(fan_checked) & G(fan_on)"
+  },
+  {
+    "instruction": "请到控制面板1，执行数据校对上传操作。",
+    "source":"greenhouse_map_extended.json: {'name': 'monitor_panel_1', 'type': 'panel',  ...}, LTL_syntax_guide.md: {'F p' — Finally / Eventually（最终发生）, 'X p' — Next（下一步）, 原子命题（Atomic Propositions）：如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_monitor_panel_1 & X F(data_uploaded)"
+  },
+  {
+    "instruction": "走向番茄区旁边的灯4，打开后保持亮度。",
+    "source":"greenhouse_map_extended.json: {'name': 'light_4', 'type': 'lamp', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_light_4 & X F(button_pressed) & G(light_on)"
+  },
+  {
+    "instruction": "靠近黄瓜区的水泵2，确认供水正常并保持开启。",
+    "source":"greenhouse_map_extended.json: {'name': 'pump_2', 'type': 'water_pump', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_pump_2 & X F(pump_checked) & G(pump_on)"
+  },
+  {
+    "instruction": "到阀门3位置，执行开启操作并维持流量。",
+    "source":"greenhouse_map_extended.json: {'name': 'valve_3', 'type': 'water_valve', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_valve_3 & X F(valve_opened) & G(water_flowing)"
+  },
+  {
+    "instruction": "靠近温度传感器1，检查数值后回到控制面板1。",
+    "source":"greenhouse_map_extended.json: {'name': 'sensor_temperature_1', 'type': 'temperature_sensor', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sensor_temperature_1 & X F(sensor_read) & X at_monitor_panel_1"
+  },
+  {
+    "instruction": "请到风扇2，按下按钮并保持风机运作。",
+    "source":"greenhouse_map_extended.json: {'name': 'fan_2', 'type': 'fan', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_fan_2 & X F(button_pressed) & G(fan_on)"
+  },
+  {
+    "instruction": "走到黄瓜区的灯3，开启并确认保持点亮。",
+    "source":"greenhouse_map_extended.json: {'name': 'light_3', 'type': 'lamp', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_light_3 & X F(button_pressed) & G(light_on)"
+  },
+  {
+    "instruction": "靠近番茄区的水泵1，检查状态后保持运行。",
+    "source":"greenhouse_map_extended.json: {'name': 'pump_1', 'type': 'water_pump', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_pump_1 & X F(pump_checked) & G(pump_on)"
+  },
+  {
+    "instruction": "到控制面板1区域，执行一次系统检测并上传。",
+    "source":"greenhouse_map_extended.json: {'name': 'monitor_panel_1', 'type': 'panel', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_monitor_panel_1 & X F(system_checked) & X F(data_uploaded)"
+  },
+  {
+    "instruction": "走到阀门2处，旋开保持供水正常。",
+    "source":"greenhouse_map_extended.json: {'name': 'valve_2', 'type': 'water_valve', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_valve_2 & X F(valve_opened) & G(water_flowing)"
+  },
+  {
+    "instruction": "靠近生菜区旁边的灯4，执行操作并维持开启。",
+    "source":"greenhouse_map_extended.json: {'name': 'light_4', 'type': 'lamp', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_light_4 & X F(button_pressed) & G(light_on)"
+  },
+  {
+    "instruction": "去风扇1旁边检查是否运作，确保一直开着。",
+    "source":"greenhouse_map_extended.json: {'name': 'fan_1', 'type': 'fan', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_fan_1 & X F(fan_checked) & G(fan_on)"
+  },
+  {
+    "instruction": "请到番茄区的湿度传感器1读取湿度，并同步上传数据。",
+    "source":"greenhouse_map_extended.json: {'name': 'sensor_humidity_1', 'type': 'humidity_sensor', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sensor_humidity_1 & X F(sensor_read) & X F(data_uploaded)"
+  },
+  {
+    "instruction": "走到控制面板1，确认所有灯处于开启状态。",
+    "source":"greenhouse_map_extended.json: {'name': 'monitor_panel_1', 'type': 'panel', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_monitor_panel_1 & X F(light_checked) & G(light_on)"
+  },
+  {
+    "instruction": "靠近通风口开关1区域，执行操作并保持开启。",
+    "source":"greenhouse_map_extended.json: {'name': 'vent_switch_1', 'type': 'switch', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_vent_switch_1 & X F(button_pressed) & G(vent_open)"
+  },
+  {
+    "instruction": "到黄瓜区的湿度传感器2位置，读取后回到控制面板1。",
+    "source":"greenhouse_map_extended.json: {'name': 'sensor_humidity_2', 'type': 'humidity_sensor', ...'name': 'monitor_panel_1', 'type': 'panel', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sensor_humidity_2 & X F(sensor_read) & X at_monitor_panel_1"
+  },
+  {
+    "instruction": "靠近水泵2，检查其状态并保持泵运作。",
+    "source":"greenhouse_map_extended.json: {'name': 'pump_2', 'type': 'water_pump', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_pump_2 & X F(pump_checked) & G(pump_on)"
+  },
+  {
+    "instruction": "走到南边的灯4，按下去并保持亮度。",
+    "source":"greenhouse_map_extended.json: {'name': 'light_4', 'type': 'lamp', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_light_4 & X F(button_pressed) & G(light_on)"
+  },
+  {
+    "instruction": "靠近CO₂传感器1读取数值，然后上传结果。",
+    "source":"greenhouse_map_extended.json: {'name': 'sensor_co2_1', 'type': 'co2_sensor', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sensor_co2_1 & X F(sensor_read) & X F(data_uploaded)"
+  },
+  {
+    "instruction": "请去番茄区的阀门1位置，操作开启并保持供水。",
+    "source":"greenhouse_map_extended.json: {'name': 'valve_1', 'type': 'water_valve', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_valve_1 & X F(valve_opened) & G(water_flowing)"
+  },
+  {
+    "instruction": "走到控制面板1确认风扇状态并记录上传。",
+    "source":"greenhouse_map_extended.json: {'name': 'monitor_panel_1', 'type': 'panel', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_monitor_panel_1 & X F(fan_checked) & X F(data_uploaded)"
+  },
+  {
+    "instruction": "靠近水泵2，按下开关按钮后保持泵工作。",
+    "source":"greenhouse_map_extended.json: {'name': 'pump_2', 'type': 'water_pump', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_pump_2 & X F(button_pressed) & G(pump_on)"
+  },
+  {
+    "instruction": "到黄瓜区的灯3附近，确认灯开启状态。",
+    "source":"greenhouse_map_extended.json: {'name': 'light_3', 'type': 'lamp', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_light_3 & X F(light_checked) & G(light_on)"
+  },
+  {
+    "instruction": "靠近风扇2，确认已开启并维持运行。",
+    "source":"greenhouse_map_extended.json: {'name': fan_2', 'type': 'fan', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_fan_2 & X F(fan_checked) & G(fan_on)"
+  },
+  {
+    "instruction": "走到温度传感器1，读取棚内信息并上传。",
+    "source":"greenhouse_map_extended.json: {'name': 'sensor_temperature_1', 'type': 'temperature_sensor', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sensor_temperature_1 & X F(sensor_read) & X F(data_uploaded)"
+  },
+  {
+    "instruction": "走到pH传感器1，读取水质酸碱度并上传到控制面板。",
+    "source":"greenhouse_map_extended.json: {'name': 'sensor_ph_1', 'type': 'ph_sensor', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sensor_ph_1 & X F(sensor_read) & X at_monitor_panel_1 & X F(data_uploaded)"
+  },
+  {
+    "instruction": "靠近pH传感器2，检查数值并保持记录。",
+    "source":"greenhouse_map_extended.json: {'name': 'sensor_ph_2', 'type': 'ph_sensor', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sensor_ph_2 & X F(sensor_read) & G(data_recorded)"
+  },
+  {
+    "instruction": "先去光照传感器1，读取光照度后回到面板上传。",
+    "source":"greenhouse_map_extended.json: {'name': 'sensor_light_1', 'type': 'light_sensor', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sensor_light_1 & X F(sensor_read) & X at_monitor_panel_1 & X F(data_uploaded)"
+  },
+  {
+    "instruction": "走到光照传感器2，确认数值并保持上传。",
+    "source":"greenhouse_map_extended.json: {'name': 'sensor_light_2', 'type': 'light_sensor', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sensor_light_2 & X F(sensor_read) & G(data_uploaded)"
+  },
+  {
+    "instruction": "靠近光照传感器3，读取后确认面板状态。",
+    "source": "greenhouse_map_extended.json: {'name': 'sensor_light_3', 'type': 'light_sensor', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sensor_light_3 & X F(sensor_read) & X at_monitor_panel_1"
+  },
+  {
+    "instruction": "到喷淋器1附近，执行开启操作并保持喷水。",
+    "source": "greenhouse_map_extended.json: {'name': 'sprinkler_1', 'type': 'sprinkler', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sprinkler_1 & X F(button_pressed) & G(water_spraying)"
+  },
+  {
+    "instruction": "靠近喷淋器2，检查状态并确保一直喷洒。",
+    "source": "greenhouse_map_extended.json: {'name': 'sprinkler_2', 'type': 'sprinkler', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sprinkler_2 & X F(sprinkler_checked) & G(water_spraying)"
+  },
+  {
+    "instruction": "先去pH传感器2那里测量数据，再走到阀门2位置执行开启操作。",
+    "source": "greenhouse_map_extended.json: {'name': 'sensor_ph_2', 'type': 'ph_sensor', ... 'name': 'valve_2', 'type': 'water_valve', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sensor_ph_2 & X F(sensor_read) & X at_valve_2 & X F(valve_opened)"
+  },
+  {
+    "instruction": "先去温度传感器1读取数值，然后到风扇1处确认已开启。",
+    "source": "greenhouse_map_extended.json: {'name': 'sensor_temperature_1', 'type': 'temperature_sensor', ... 'name': 'fan_1', 'type': 'fan', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sensor_temperature_1 & X F(sensor_read) & X at_fan_1 & X F(fan_checked) & G(fan_on)"
+  },
+  {
+    "instruction": "请先靠近湿度传感器3，读取数据后再去控制面板1上传。",
+    "source": "greenhouse_map_extended.json: {'name': 'sensor_humidity_3', 'type': 'humidity_sensor', ... 'name': 'monitor_panel_1', 'type': 'panel', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sensor_humidity_3 & X F(sensor_read) & X at_monitor_panel_1 & X F(data_uploaded)"
+  },
+  {
+    "instruction": "先检查CO₂传感器1的数值，再去喷淋器1执行开启并保持喷水。",
+    "source": "greenhouse_map_extended.json: {'name': 'sensor_co2_1', 'type': 'co2_sensor', ... 'name': 'sprinkler_1', 'type': 'sprinkler', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sensor_co2_1 & X F(sensor_read) & X at_sprinkler_1 & X F(button_pressed) & G(water_spraying)"
+  },
+  {
+    "instruction": "靠近灯2，确认灯已点亮，然后到控制面板1上传结果。",
+    "source": "greenhouse_map_extended.json: {'name': 'light_2', 'type': 'lamp', ... 'name': 'monitor_panel_1', 'type': 'panel', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_light_2 & X F(light_checked) & G(light_on) & X at_monitor_panel_1 & X F(data_uploaded)"
+  },
+  {
+    "instruction": "请先到风扇2确认状态，再去阀门3操作保持水流。",
+    "source": "greenhouse_map_extended.json: {'name': 'fan_2', 'type': 'fan', ... 'name': 'valve_3', 'type': 'water_valve', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_fan_2 & X F(fan_checked) & G(fan_on) & X at_valve_3 & X F(valve_opened) & G(water_flowing)"
+  },
+  {
+    "instruction": "先到pH传感器1测量水质，再到泵1位置确认运作状态。",
+    "source": "greenhouse_map_extended.json: {'name': 'sensor_ph_1', 'type': 'ph_sensor', ... 'name': 'pump_1', 'type': 'water_pump', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sensor_ph_1 & X F(sensor_read) & X at_pump_1 & X F(pump_checked) & G(pump_on)"
+  },
+  {
+    "instruction": "先靠近摄像头3确认运行，再到控制面板1同步上传信息。",
+    "source": "greenhouse_map_extended.json: {'name': 'camera_3', 'type': 'camera', ... 'name': 'monitor_panel_1', 'type': 'panel', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_camera_3 & X F(camera_checked) & G(camera_on) & X at_monitor_panel_1 & X F(data_uploaded)"
+  },
+  {
+    "instruction": "请先走到喷淋器4执行喷水操作，再去光照传感器2读取数值。",
+    "source": "greenhouse_map_extended.json: {'name': 'sprinkler_4', 'type': 'sprinkler', ... 'name': 'sensor_light_2', 'type': 'light_sensor', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sprinkler_4 & X F(button_pressed) & G(water_spraying) & X at_sensor_light_2 & X F(sensor_read)"
+  },
+  {
+    "instruction": "先到紧急按钮1执行按下操作，再去风扇1确保处于运行状态。",
+    "source": "greenhouse_map_extended.json: {'name': 'emergency_button_1', 'type': 'emergency_button', ... 'name': 'fan_1', 'type': 'fan', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_emergency_button_1 & X F(button_pressed) & X at_fan_1 & X F(fan_checked) & G(fan_on)"
+  },
+  {
+    "instruction": "走到紧急按钮1旁边，并按下以确认安全。",
+    "source":"greenhouse_map_extended.json: {'name': 'emergency_button_1', 'type': 'emergency_button', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_emergency_button_1 & X F(button_pressed)"
+  },
+  {
+    "instruction": "请靠近光照传感器1，读取光照强度。",
+    "source":"greenhouse_map_extended.json: {'name': 'sensor_light_1', 'type': 'light_sensor', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sensor_light_1 & X F(light_checked)"
+  },
+  {
+    "instruction": "检查光照传感器2的数据，然后回到控制面板1处。",
+    "source":"greenhouse_map_extended.json: {'name': 'sensor_light_2', 'type': 'light_sensor', ...'name': 'monitor_panel_1', 'type': 'panel', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sensor_light_2 & X F(light_checked) & X at_monitor_panel_1"
+  },
+  {
+    "instruction": "到光照传感器3位置，测量并记录光照情况。",
+    "source":"greenhouse_map_extended.json: {'name': 'sensor_light_3', 'type': 'light_sensor', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sensor_light_3 & X F(light_checked)"
+  },
+  {
+    "instruction": "靠近pH传感器1，读取土壤酸碱值。",
+    "source":"greenhouse_map_extended.json: {'name': 'sensor_ph_1', 'type': 'ph_sensor', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sensor_ph_1 & X F(ph_checked)"
+  },
+  {
+    "instruction": "先去pH传感器2那里测量数据，再走到阀门2位置准备下一步工作。",
+    "source":"greenhouse_map_extended.json: {'name': 'sensor_ph_2', 'type': 'ph_sensor', ...'name': 'valve_2', 'type': 'water_valve', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sensor_ph_2 & X F(ph_checked) & X at_valve_2"
+  },
+  {
+    "instruction": "检查pH传感器3的读数，保持监测状态。",
+    "source":"greenhouse_map_extended.json: {'name': 'ph_sensor_3', 'type': 'ph_sensor', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_ph_sensor_3 & X F(ph_checked) & G(monitoring)"
+  },
+  {
+    "instruction": "靠近喷灌器1，确认它正在工作。",
+    "source":"greenhouse_map_extended.json: {'name': 'sprinkler_1', 'type': 'sprinkler', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sprinkler_1 & X F(sprinkler_checked)"
+  },
+  {
+    "instruction": "到喷灌器2的位置，测试喷头并确保水流正常。",
+    "source":"greenhouse_map_extended.json: {'name': 'sprinkler_2', 'type': 'sprinkler', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sprinkler_2 & X F(sprinkler_checked) & G(water_flow)"
+  },
+  {
+    "instruction": "走到喷灌器3旁边，检查是否存在堵塞。",
+    "source":"greenhouse_map_extended.json: {'name': 'sprinkler_3', 'type': 'sprinkler', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sprinkler_3 & X F(sprinkler_checked)"
+  },
+  {
+    "instruction": "请靠近喷灌器4，并确认覆盖区域是否正常喷水。",
+    "source":"greenhouse_map_extended.json: {'name': 'sprinkler_4', 'type': 'sprinkler', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sprinkler_4 & X F(sprinkler_checked) & G(water_spraying)"
+  },
+  {
+    "instruction": "走到喷灌器5，执行测试并保持开启一段时间。",
+    "source":"greenhouse_map_extended.json: {'name': 'sprinkler_5', 'type': 'sprinkler', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sprinkler_5 & X F(sprinkler_checked) & G(sprinkler_on)"
+  },
+  {
+    "instruction": "靠近喷灌器6，检查喷洒范围。",
+    "source":"greenhouse_map_extended.json: {'name': 'sprinkler_6', 'type': 'sprinkler', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_sprinkler_6 & X F(sprinkler_checked)"
+  },
+  {
+    "instruction": "走到摄像头1的位置，确认其正常监控。",
+    "source":"greenhouse_map_extended.json: {'name': 'camera_1', 'type': 'camera', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_camera_1 & X F(camera_checked)"
+  },
+  {
+    "instruction": "检查摄像头2的画面，再回到控制面板1待命。",
+    "source":"greenhouse_map_extended.json: {'name': 'camera_2', 'type': 'camera', ...'name': 'monitor_panel_1', 'type': 'panel', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_camera_2 & X F(camera_checked) & X at_monitor_panel_1"
+  },
+  {
+    "instruction": "请走到摄像头3处，查看监控范围。",
+    "source":"greenhouse_map_extended.json: {'name': 'camera_3', 'type': 'camera', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_camera_3 & X F(camera_checked)"
+  },
+  {
+    "instruction": "靠近摄像头4，测试视频传输是否正常。",
+    "source":"greenhouse_map_extended.json: {'name': 'camera_4', 'type': 'camera', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output": "at_camera_4 & X F(camera_checked) & G(stream_ok)"
+  },
+  {
+    "instruction":"先去温度传感器1那里测量温度，再走到控制面板1记录结果。",
+    "source":"greenhouse_map_extended.json: {'name': 'sensor_temperature_1', 'type': 'sensor_temperature_1', ...'name': 'monitor_panel_1', 'type': 'panel', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output":"at_sensor_temperature_1 & X F(sensor_read) & X at_monitor_panel_1"
+  },
+  {
+    "instruction":"走到湿度传感器2，测量湿度并保持监测。",
+    "source":"greenhouse_map_extended.json: {'name': 'sensor_humidity_2', 'type': 'humidity_sensor', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output":"at_sensor_humidity_2 & X F(humidity_checked) & G(monitoring)"
+  },
+  {
+    "instruction":"靠近喷灌器1，确认水流正常。",
+    "source":"greenhouse_map_extended.json: {'name': 'sprinkler_1', 'type': 'sprinkler', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output":"at_sprinkler_1 & X F(sprinkler_checked) & G(water_flow)"
+  },
+  {
+    "instruction":"走到喷灌器2的位置，执行喷洒测试并保持开启。",
+    "source":"greenhouse_map_extended.json: {'name': 'sprinkler_2', 'type': 'sprinkler', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output":"at_sprinkler_2 & X F(sprinkler_checked) & G(sprinkler_on)"
+  },
+  {
+    "instruction":"走到喷灌器3旁边，确认喷头没有堵塞",
+    "source":"greenhouse_map_extended.json: {'name': 'sprinkler_3', 'type': 'sprinkler', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output":"at_sprinkler_3 & X F(sprinkler_checked)"
+  },
+  {
+    "instruction":"请靠近喷灌器5，检查喷洒范围是否符合预期",
+    "source":"greenhouse_map_extended.json: {'name': 'sprinkler_2', 'type': 'sprinkler', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output":"at_sprinkler_5 & X F(sprinkler_checked) & G(water_spraying)"
+  },
+  {
+    "instruction":"靠近光照传感器1，读取当前光照数据。",
+    "source":"greenhouse_map_extended.json: {'name': 'sensor_light_1', 'type': 'light_sensor', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output":"at_sensor_light_1 & X F(light_checked)"
+  },
+  {
+    "instruction":"走到紧急按钮1旁，确认按钮状态。",
+    "source":"greenhouse_map_extended.json: {'name': 'emergency_button_1', 'type': 'emergency_button', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output":"at_emergency_button_1 & X F(button_checked)"
+  },
+  {
+    "instruction":"走到紧急按钮1旁，并按下按钮。",
+    "source":"greenhouse_map_extended.json: {'name': 'emergency_button_1', 'type': 'emergency_button', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output":"at_emergency_button_1 & X F(button_pressed)"
+  },
+  {
+    "instruction":"请到摄像头1处，确认视频流正常",
+    "source":"greenhouse_map_extended.json: {'name': 'camera_1', 'type': 'camera', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output":"at_camera_1 & X F(camera_checked) & G(stream_ok)"
+  },
+  {
+    "instruction":"靠近摄像头3，检查视频画面是否清晰。",
+    "source":"greenhouse_map_extended.json: {'name': 'camera_3', 'type': 'camera', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output":"at_camera_3 & X F(camera_checked)"
+  },
+  {
+    "instruction":"靠近摄像头3，测试视频传输效果.",
+    "source":"greenhouse_map_extended.json: {'name': 'camera_3', 'type': 'camera', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output":"at_camera_3 & X F(camera_checked) & G(stream_ok)"
+  },
+  {
+    "instruction":"到pH传感器1处，测量土壤酸碱值。",
+    "source":"greenhouse_map_extended.json: {'name': 'sensor_ph_1', 'type': 'ph_sensor', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output":"at_sensor_ph_1 & X F(ph_checked)"
+  },
+  {
+    "instruction":"走到pH传感器2，检查土壤酸碱值并走到控制面板1记录结果。",
+    "source":"greenhouse_map_extended.json: {'name': 'sensor_ph_1', 'type': 'ph_sensor', ...'name': 'monitor_panel_1', 'type': 'panel', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output":"at_sensor_ph_2 & X F(ph_checked) & X at_monitor_panel_1"
+  },
+  {
+    "instruction":"走到pH传感器2，检查土壤酸碱值并记录。",
+    "source":"greenhouse_map_extended.json: {'name': 'ph_sensor_3', 'type': 'ph_sensor', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output":"at_ph_sensor_3 & X F(ph_checked)"
+  },
+  {
+    "instruction":"请靠近阀门1，确认其开启状态。",
+    "source":"greenhouse_map_extended.json: {'name': 'value_1', 'type': 'water_valve', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output":"at_valve_1 & X F(valve_checked)"
+  },
+  {
+    "instruction":"检查阀门3的水流情况，保持状态监测。",
+    "source":"greenhouse_map_extended.json: {'name': 'value_3', 'type': 'water_value', ...}, LTL_syntax_guide.md: {'p U q' — Until（直到）, 'F p' — Finally / Eventually（最终发生）,'G p' — Globally / Always（全程保持）, 原子命题（Atomic Propositions）: 如 at_valve、photo_taken 等, 行为与终态命题: 如 photo_taken, data_uploaded}, ltl_safety_constraints.md: {状态串联顺序应严格符合任务自然语言描述中的先后逻辑。非法行为模式: status_2 & X status_1 // 若任务逻辑要求先到达 status_1}",
+    "output":"at_valve_3 & X F(valve_checked) & G(monitoring)"
+  }
+]
